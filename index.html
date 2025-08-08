@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxury shoe store portfolio showcasing premium footwear collections with sophisticated design and immersive shopping experience">
+    <title>Luxe Footwear - Premium Shoe Collection</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="styles.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" as="style">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👠</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <h1 class="brand-name">Luxe Footwear</h1>
+                <div class="loading-spinner"></div>
+            </div>
+            <p class="loading-text">Crafting Excellence</p>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1 class="logo">Luxe Footwear</h1>
+                <span class="tagline">Crafted Excellence</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link" data-section="hero">Home</a>
+                <a href="#collections" class="nav-link" data-section="collections">Collections</a>
+                <a href="#heritage" class="nav-link" data-section="heritage">Heritage</a>
+                <a href="#technology" class="nav-link" data-section="technology">Innovation</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="nav-icon search-icon" aria-label="Search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="nav-icon wishlist-icon" aria-label="Wishlist">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="wishlist-count">0</span>
+                </button>
+                <button class="nav-icon cart-icon" aria-label="Shopping Cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Search Overlay -->
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-container">
+                <input type="text" placeholder="Search luxury footwear..." class="search-input" id="searchInput">
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+            <button class="search-close" id="searchClose">&times;</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Crafted for</span>
+                        <span class="title-line highlight">Excellence</span>
+                    </h1>
+                    <p class="hero-description">Discover our curated collection of luxury footwear, where traditional craftsmanship meets contemporary design. Each pair tells a story of passion, precision, and uncompromising quality.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary">Explore Collection</button>
+                        <button class="btn btn-secondary">Watch Craftsmanship</button>
+                    </div>
+                </div>
+                
+                <div class="hero-showcase">
+                    <div class="showcase-carousel" id="heroCarousel">
+                        <div class="carousel-track" id="carouselTrack">
+                            <div class="carousel-slide active">
+                                <div class="shoe-display">
+                                    <div class="shoe-image">
+                                        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classic Oxford Shoe" loading="lazy">
+                                    </div>
+                                    <div class="shoe-info">
+                                        <h3>Heritage Oxford</h3>
+                                        <p>Handcrafted Italian Leather</p>
+                                        <span class="price">$450</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="shoe-display">
+                                    <div class="shoe-image">
+                                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Sneaker" loading="lazy">
+                                    </div>
+                                    <div class="shoe-info">
+                                        <h3>Urban Elite</h3>
+                                        <p>Premium Suede & Leather</p>
+                                        <span class="price">$320</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="carousel-slide">
+                                <div class="shoe-display">
+                                    <div class="shoe-image">
+                                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Designer Boot" loading="lazy">
+                                    </div>
+                                    <div class="shoe-info">
+                                        <h3>Artisan Boot</h3>
+                                        <p>Full-Grain Leather Construction</p>
+                                        <span class="price">$680</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-controls">
+                        <button class="carousel-btn prev" id="prevBtn" aria-label="Previous slide">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="15,18 9,12 15,6"></polyline>
+                            </svg>
+                        </button>
+                        <button class="carousel-btn next" id="nextBtn" aria-label="Next slide">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="9,18 15,12 9,6"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <button class="indicator active" data-slide="0"></button>
+                        <button class="indicator" data-slide="1"></button>
+                        <button class="indicator" data-slide="2"></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-text">Scroll to explore</div>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- Featured Collections Section -->
+        <section class="collections" id="collections">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Collections</h2>
+                    <p class="section-description">Curated selections that define luxury footwear excellence</p>
+                </div>
+                
+                <div class="collection-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="formal">Formal</button>
+                    <button class="filter-btn" data-filter="casual">Casual</button>
+                    <button class="filter-btn" data-filter="boots">Boots</button>
+                    <button class="filter-btn" data-filter="sneakers">Sneakers</button>
+                </div>
+                
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product items will be dynamically generated -->
+                </div>
+                
+                <div class="collection-cta">
+                    <button class="btn btn-outline">View Full Collection</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Heritage Section -->
+        <section class="heritage" id="heritage">
+            <div class="container">
+                <div class="heritage-content">
+                    <div class="heritage-text">
+                        <h2 class="section-title">Heritage & Craftsmanship</h2>
+                        <div class="heritage-story">
+                            <p>For over four generations, we have dedicated ourselves to the art of fine footwear creation. Our legacy began in the cobblestone workshops of Florence, where master craftsmen passed down their knowledge through apprenticeships that lasted decades.</p>
+                            
+                            <p>Every pair of shoes tells a story—from the careful selection of the finest Italian leather to the meticulous hand-stitching that ensures both beauty and durability. We believe that true luxury lies not just in the materials we choose, but in the passion and expertise of the artisans who bring each design to life.</p>
+                            
+                            <blockquote class="heritage-quote">
+                                "Excellence is never an accident. It is always the result of high intention, sincere effort, and intelligent execution."
+                                <cite>Master Cobbler, Giovanni Luxe - Founder</cite>
+                            </blockquote>
+                        </div>
+                        
+                        <div class="heritage-stats">
+                            <div class="stat">
+                                <span class="stat-number">1924</span>
+                                <span class="stat-label">Founded</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">Generations</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number">72</span>
+                                <span class="stat-label">Hours per Pair</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="heritage-visual">
+                        <div class="heritage-images">
+                            <div class="heritage-image main">
+                                <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Master craftsman at work" loading="lazy">
+                            </div>
+                            <div class="heritage-image secondary">
+                                <img src="https://images.unsplash.com/photo-1588462368646-c49e42351ab4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Traditional tools" loading="lazy">
+                            </div>
+                            <div class="heritage-image accent">
+                                <img src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Premium leather" loading="lazy">
+                            </div>
+                        </div>
+                        
+                        <div class="craftsmanship-process">
+                            <h3>The Art of Creation</h3>
+                            <div class="process-steps">
+                                <div class="process-step">
+                                    <div class="step-number">01</div>
+                                    <h4>Design & Pattern</h4>
+                                    <p>Meticulous design development and precision pattern making</p>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">02</div>
+                                    <h4>Material Selection</h4>
+                                    <p>Sourcing the finest leathers from certified Italian tanneries</p>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">03</div>
+                                    <h4>Hand Assembly</h4>
+                                    <p>Expert craftsmen assemble each component with traditional techniques</p>
+                                </div>
+                                <div class="process-step">
+                                    <div class="step-number">04</div>
+                                    <h4>Finishing & Quality</h4>
+                                    <p>Final inspection and hand-finishing for perfection</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section class="technology" id="technology">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Innovation Meets Tradition</h2>
+                    <p class="section-description">Advanced materials and techniques elevating timeless craftsmanship</p>
+                </div>
+                
+                <div class="tech-features">
+                    <div class="tech-feature" data-tech="comfort">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M8 12l2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3>Advanced Comfort</h3>
+                        <p>Proprietary cushioning technology with memory foam insoles and arch support systems for all-day comfort.</p>
+                        <ul class="tech-specs">
+                            <li>Memory foam midsole</li>
+                            <li>Anatomical arch support</li>
+                            <li>Moisture-wicking lining</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tech-feature" data-tech="durability">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                        <h3>Enhanced Durability</h3>
+                        <p>Military-grade materials combined with traditional construction methods ensure exceptional longevity.</p>
+                        <ul class="tech-specs">
+                            <li>Reinforced stitching</li>
+                            <li>Weather-resistant treatment</li>
+                            <li>Anti-abrasion outsole</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tech-feature" data-tech="sustainability">
+                        <div class="tech-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 12h18M3 6h18M3 18h18"/>
+                                <circle cx="12" cy="12" r="8"/>
+                            </svg>
+                        </div>
+                        <h3>Sustainable Practices</h3>
+                        <p>Eco-conscious manufacturing with vegetable-tanned leathers and renewable energy processes.</p>
+                        <ul class="tech-specs">
+                            <li>Chrome-free tanning</li>
+                            <li>Recycled components</li>
+                            <li>Carbon-neutral shipping</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="tech-showcase">
+                    <div class="showcase-content">
+                        <div class="showcase-text">
+                            <h3>Material Innovation</h3>
+                            <p>Our research and development team continuously explores new materials and techniques that enhance performance while maintaining the luxurious feel and appearance our customers expect.</p>
+                            <div class="innovation-stats">
+                                <div class="innovation-stat">
+                                    <span class="stat-value">15+</span>
+                                    <span class="stat-label">Years R&D</span>
+                                </div>
+                                <div class="innovation-stat">
+                                    <span class="stat-value">200+</span>
+                                    <span class="stat-label">Patents</span>
+                                </div>
+                                <div class="innovation-stat">
+                                    <span class="stat-value">98%</span>
+                                    <span class="stat-label">Customer Satisfaction</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="showcase-visual">
+                            <div class="tech-animation" id="techAnimation">
+                                <div class="tech-layer sole">
+                                    <div class="layer-label">Premium Outsole</div>
+                                </div>
+                                <div class="tech-layer midsole">
+                                    <div class="layer-label">Comfort Technology</div>
+                                </div>
+                                <div class="tech-layer insole">
+                                    <div class="layer-label">Memory Foam Insole</div>
+                                </div>
+                                <div class="tech-layer upper">
+                                    <div class="layer-label">Italian Leather Upper</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2 class="section-title">Visit Our Atelier</h2>
+                        <p class="contact-description">Experience our craftsmanship firsthand in our flagship boutique, where every detail reflects our commitment to excellence.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Location</h4>
+                                    <p>123 Madison Avenue<br>New York, NY 10016</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Email</h4>
+                                    <p>info@luxefootwear.com<br>orders@luxefootwear.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </div>
+                                <div class="contact-text">
+                                    <h4>Phone</h4>
+                                    <p>+1 (212) 555-0147<br>Mon-Sat: 10AM-8PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <h4>Follow Our Journey</h4>
+                            <div class="social-icons">
+                                <a href="#" class="social-link" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link" aria-label="Facebook">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link" aria-label="Twitter">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm">
+                            <h3>Schedule a Private Consultation</h3>
+                            <p>Let us help you find the perfect pair or create a custom design just for you.</p>
+                            
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="service">Service Interest</label>
+                                <select id="service" name="service" required>
+                                    <option value="">Select a service</option>
+                                    <option value="consultation">Personal Consultation</option>
+                                    <option value="custom">Custom Design</option>
+                                    <option value="fitting">Professional Fitting</option>
+                                    <option value="repair">Shoe Repair Service</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Tell us about your preferences, style interests, or any specific requirements..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary btn-full">Schedule Consultation</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">Luxe Footwear</h3>
+                    <p class="footer-tagline">Where tradition meets innovation in every step</p>
+                    <div class="footer-certifications">
+                        <span class="cert-badge">Handcrafted</span>
+                        <span class="cert-badge">Sustainable</span>
+                        <span class="cert-badge">Italian Quality</span>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Collections</h4>
+                        <ul>
+                            <li><a href="#collections" data-filter="formal">Formal Shoes</a></li>
+                            <li><a href="#collections" data-filter="casual">Casual Wear</a></li>
+                            <li><a href="#collections" data-filter="boots">Premium Boots</a></li>
+                            <li><a href="#collections" data-filter="sneakers">Luxury Sneakers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#contact">Custom Design</a></li>
+                            <li><a href="#contact">Personal Fitting</a></li>
+                            <li><a href="#contact">Shoe Care</a></li>
+                            <li><a href="#contact">Repair Service</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#heritage">Our Story</a></li>
+                            <li><a href="#technology">Innovation</a></li>
+                            <li><a href="#contact">Contact Us</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">&copy; 2024 Luxe Footwear. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Shipping & Returns</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div class="product-detail" id="productDetail">
+                <!-- Product detail content will be dynamically inserted -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
