@@ -204,10 +204,10 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function initializeApp() {
-    // Hide loading screen after a delay
+    // Hide loading screen after a refined, snappy delay
     setTimeout(() => {
         loadingScreen.classList.add('hidden');
-    }, 2000);
+    }, 1400);
 
     // Initialize components
     initializeNavigation();
@@ -215,6 +215,7 @@ function initializeApp() {
     initializeProductGrid();
     initializeScrollEffects();
     initializeAnimations();
+    initializeHeritageSection();
     initializeSearch();
     initializeModal();
     initializeContactForm();
@@ -1341,56 +1342,191 @@ dynamicStyles.textContent = `
     .product-detail-content {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 40px;
+        gap: 48px;
         align-items: start;
+        padding: 32px;
+        min-height: 100%;
     }
 
     .product-detail-images {
         position: sticky;
-        top: 20px;
+        top: 32px;
     }
 
     .main-image {
         width: 100%;
-        height: 400px;
+        height: 450px;
         overflow: hidden;
-        border-radius: 12px;
-        margin-bottom: 16px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-radius: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        position: relative;
+        background: linear-gradient(135deg, #f8f6f3 0%, #f0ede8 100%);
+    }
+
+    .main-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        border-radius: 20px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .main-image:hover::before {
+        opacity: 1;
     }
 
     .main-image img {
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.3s ease;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 20px;
     }
 
     .main-image:hover img {
-        transform: scale(1.05);
+        transform: scale(1.08) rotate(1deg);
     }
 
     .image-thumbnails {
         display: flex;
-        gap: 12px;
+        gap: 16px;
         overflow-x: auto;
-        padding: 4px 0;
+        padding: 8px 4px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(139, 69, 19, 0.3) transparent;
+    }
+
+    .image-thumbnails::-webkit-scrollbar {
+        height: 6px;
+    }
+
+    .image-thumbnails::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.1);
+        border-radius: 3px;
+    }
+
+    .image-thumbnails::-webkit-scrollbar-thumb {
+        background: rgba(139, 69, 19, 0.3);
+        border-radius: 3px;
     }
 
     .thumbnail {
-        width: 80px;
-        height: 80px;
+        width: 88px;
+        height: 88px;
         object-fit: cover;
-        border-radius: 8px;
+        border-radius: 12px;
         cursor: pointer;
-        border: 2px solid transparent;
-        transition: border-color 0.2s ease;
+        border: 3px solid transparent;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         flex-shrink: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
-    .thumbnail:hover,
+    .thumbnail:hover {
+        border-color: rgba(139, 69, 19, 0.5);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(139, 69, 19, 0.2);
+    }
+
     .thumbnail.active {
         border-color: #8B4513;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    }
+
+    .product-detail-info {
+        padding: 16px 0;
+    }
+
+    .product-category {
+        font-size: 12px;
+        color: #8B4513;
+        letter-spacing: 0.1em;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        position: relative;
+    }
+
+    .product-category::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background: linear-gradient(90deg, #8B4513, #d4af37);
+        border-radius: 1px;
+    }
+
+    .product-detail-info h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 32px;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+        line-height: 1.2;
+    }
+
+    .product-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .rating-count {
+        font-size: 14px;
+        color: #6B7280;
+        font-weight: 500;
+    }
+
+    .product-price {
+        font-family: 'Playfair Display', serif;
+        font-size: 36px;
+        font-weight: 600;
+        color: #8B4513;
+        margin-bottom: 24px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .product-description {
+        font-size: 16px;
+        line-height: 1.7;
+        color: #4a4a4a;
+        margin-bottom: 32px;
+        font-weight: 400;
+    }
+
+    .product-specs {
+        background: rgba(248, 246, 243, 0.8);
+        padding: 24px;
+        border-radius: 16px;
+        margin-bottom: 32px;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .product-specs h4 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 16px;
+        position: relative;
+        padding-left: 20px;
+    }
+
+    .product-specs h4::before {
+        content: '★';
+        position: absolute;
+        left: 0;
+        color: #d4af37;
     }
 
     .product-specs ul {
@@ -1399,8 +1535,20 @@ dynamicStyles.textContent = `
     }
 
     .product-specs li {
-        padding: 8px 0;
-        border-bottom: 1px solid #F3F4F6;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        font-size: 15px;
+        color: #4a4a4a;
+        display: flex;
+        align-items: center;
+    }
+
+    .product-specs li::before {
+        content: '✓';
+        color: #8B4513;
+        font-weight: bold;
+        margin-right: 12px;
+        font-size: 14px;
     }
 
     .product-specs li:last-child {
@@ -1408,94 +1556,306 @@ dynamicStyles.textContent = `
     }
 
     .product-options {
-        margin: 24px 0;
+        margin: 32px 0;
+        background: white;
+        padding: 28px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(212, 175, 55, 0.1);
     }
 
     .size-selector,
     .color-selector {
-        margin-bottom: 20px;
+        margin-bottom: 28px;
+    }
+
+    .size-selector:last-child,
+    .color-selector:last-child {
+        margin-bottom: 0;
     }
 
     .size-selector label,
     .color-selector label {
         display: block;
         font-weight: 600;
-        margin-bottom: 8px;
+        margin-bottom: 12px;
         color: #1F2937;
+        font-size: 16px;
+        position: relative;
+        padding-left: 20px;
+    }
+
+    .size-selector label::before {
+        content: '📏';
+        position: absolute;
+        left: 0;
+        font-size: 14px;
+    }
+
+    .color-selector label::before {
+        content: '🎨';
+        position: absolute;
+        left: 0;
+        font-size: 14px;
     }
 
     .size-selector select {
         width: 100%;
-        padding: 12px;
+        padding: 16px 20px;
         border: 2px solid #E5E7EB;
-        border-radius: 8px;
+        border-radius: 12px;
         font-size: 16px;
         background: white;
         cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: 'Inter', sans-serif;
+        appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 5"><path fill="%23999" d="M2 0L0 2h4zm0 5L0 3h4z"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 12px;
+    }
+
+    .size-selector select:focus {
+        outline: none;
+        border-color: #8B4513;
+        box-shadow: 0 0 0 4px rgba(139, 69, 19, 0.1);
+    }
+
+    .size-selector select:hover {
+        border-color: rgba(139, 69, 19, 0.5);
     }
 
     .color-options {
         display: flex;
-        gap: 12px;
+        gap: 16px;
         flex-wrap: wrap;
     }
 
     .color-option {
         display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
+        gap: 12px;
+        padding: 12px 18px;
         border: 2px solid #E5E7EB;
-        border-radius: 8px;
+        border-radius: 14px;
         background: white;
         cursor: pointer;
-        transition: border-color 0.2s ease;
-        font-size: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        font-size: 15px;
+        font-weight: 500;
+        position: relative;
+        overflow: hidden;
     }
 
-    .color-option:hover,
+    .color-option::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .color-option:hover::before {
+        left: 100%;
+    }
+
+    .color-option:hover {
+        border-color: rgba(139, 69, 19, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+    }
+
     .color-option.active {
         border-color: #8B4513;
+        background: rgba(139, 69, 19, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
     }
 
     .color-swatch {
-        width: 16px;
-        height: 16px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
-        border: 1px solid #E5E7EB;
+        border: 2px solid #E5E7EB;
+        position: relative;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .color-option.active .color-swatch {
+        border-color: #8B4513;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 0 0 2px rgba(139, 69, 19, 0.3);
     }
 
     .product-actions {
         display: flex;
         flex-direction: column;
+        gap: 16px;
+        margin: 32px 0;
+    }
+
+    .product-actions .btn {
+        padding: 18px 24px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 14px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        text-transform: none;
+        letter-spacing: 0.01em;
+    }
+
+    .product-actions .btn-primary {
+        background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+        border: none;
+        color: white;
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    }
+
+    .product-actions .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 35px rgba(139, 69, 19, 0.4);
+        background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+    }
+
+    .product-actions .btn-secondary {
+        background: transparent;
+        border: 2px solid #8B4513;
+        color: #8B4513;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         gap: 12px;
-        margin: 24px 0;
+    }
+
+    .product-actions .btn-secondary:hover {
+        background: #8B4513;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+    }
+
+    .product-actions .btn svg {
+        width: 20px;
+        height: 20px;
     }
 
     .product-features {
-        margin-top: 32px;
-        padding-top: 24px;
-        border-top: 1px solid #E5E7EB;
+        margin-top: 40px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(212, 175, 55, 0.2);
+        background: linear-gradient(135deg, rgba(248, 246, 243, 0.5) 0%, rgba(255, 255, 255, 0.8) 100%);
+        padding: 32px;
+        border-radius: 20px;
+        margin-bottom: 32px;
     }
 
     .feature {
         display: flex;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 20px;
+        gap: 20px;
+        margin-bottom: 24px;
+        padding: 20px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .feature:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+    }
+
+    .feature:last-child {
+        margin-bottom: 0;
     }
 
     .feature svg {
-        width: 24px;
-        height: 24px;
+        width: 28px;
+        height: 28px;
         color: #8B4513;
         flex-shrink: 0;
+        padding: 8px;
+        background: rgba(139, 69, 19, 0.1);
+        border-radius: 8px;
+    }
+
+    .feature div {
+        flex: 1;
     }
 
     .feature strong {
         display: block;
-        margin-bottom: 4px;
+        margin-bottom: 6px;
         color: #1F2937;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .feature p {
+        color: #6B7280;
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        .product-detail-content {
+            grid-template-columns: 1fr;
+            gap: 32px;
+            padding: 24px 20px;
+        }
+
+        .main-image {
+            height: 350px;
+            border-radius: 16px;
+        }
+
+        .thumbnail {
+            width: 70px;
+            height: 70px;
+        }
+
+        .product-detail-info h2 {
+            font-size: 28px;
+        }
+
+        .product-price {
+            font-size: 32px;
+        }
+
+        .product-specs,
+        .product-options,
+        .product-features {
+            padding: 20px;
+            border-radius: 16px;
+        }
+
+        .color-options {
+            gap: 12px;
+        }
+
+        .color-option {
+            padding: 10px 14px;
+            font-size: 14px;
+        }
+
+        .feature {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .feature svg {
+            width: 24px;
+            height: 24px;
+        }
     }
 
     .feature p {
@@ -1565,6 +1925,306 @@ function preloadImages() {
 
 // Initialize performance optimizations
 document.addEventListener('DOMContentLoaded', preloadImages);
+
+// ==========================================
+// HERITAGE SECTION INTERACTIVE FUNCTIONALITY
+// ==========================================
+
+function initializeHeritageSection() {
+    // Initialize color swatch interactions
+    initializeColorSwatches();
+    
+    // Initialize scroll-triggered animations
+    initializeHeritageAnimations();
+    
+    // Initialize premium CTA interactions
+    initializePremiumCTA();
+    
+    // Initialize counter animations
+    initializeHeritageCounters();
+    
+    // Initialize parallax mouse movement
+    initializeHeritageParallax();
+}
+
+function initializeColorSwatches() {
+    const colorSwatches = document.querySelectorAll('.heritage-product-showcase .color-swatch');
+    
+    colorSwatches.forEach(swatch => {
+        swatch.addEventListener('click', function() {
+            // Remove active class from siblings
+            const siblings = this.parentElement.querySelectorAll('.color-swatch');
+            siblings.forEach(sibling => sibling.classList.remove('active'));
+            
+            // Add active class to clicked swatch
+            this.classList.add('active');
+            
+            // Add visual feedback
+            this.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 200);
+        });
+        
+        // Add hover effect
+        swatch.addEventListener('mouseenter', function() {
+            if (!this.classList.contains('active')) {
+                this.style.transform = 'scale(1.05)';
+            }
+        });
+        
+        swatch.addEventListener('mouseleave', function() {
+            if (!this.classList.contains('active')) {
+                this.style.transform = '';
+            }
+        });
+    });
+}
+
+function initializeHeritageAnimations() {
+    const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const heritageObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const element = entry.target;
+                const animationType = element.getAttribute('data-animate');
+                const delay = element.getAttribute('data-delay') || '0';
+                
+                setTimeout(() => {
+                    switch(animationType) {
+                        case 'fadeInUp':
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                            break;
+                        case 'fadeInRight':
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateX(0)';
+                            break;
+                        case 'slideInLeft':
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateX(0)';
+                            break;
+                        case 'slideInUp':
+                            element.style.opacity = '1';
+                            element.style.transform = 'translateY(0)';
+                            break;
+                    }
+                    
+                    element.classList.add('animate');
+                }, parseInt(delay));
+                
+                heritageObserver.unobserve(element);
+            }
+        });
+    }, observerOptions);
+    
+    // Observe heritage elements with animation attributes
+    document.querySelectorAll('#heritage [data-animate]').forEach(el => {
+        heritageObserver.observe(el);
+    });
+}
+
+function initializePremiumCTA() {
+    const premiumCTA = document.querySelector('.premium-cta');
+    
+    if (premiumCTA) {
+        premiumCTA.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Create ripple effect
+            createRippleEffect(this, e);
+            
+            // Scroll to collections section after animation
+            setTimeout(() => {
+                const collectionsSection = document.getElementById('collections');
+                if (collectionsSection) {
+                    collectionsSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }, 300);
+        });
+        
+        // Add breathing animation on scroll into view
+        const ctaObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'breathe 3s ease-in-out infinite';
+                } else {
+                    entry.target.style.animation = '';
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        ctaObserver.observe(premiumCTA);
+    }
+}
+
+function createRippleEffect(button, event) {
+    const ripple = document.createElement('div');
+    const rect = button.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    const x = event.clientX - rect.left - size / 2;
+    const y = event.clientY - rect.top - size / 2;
+    
+    ripple.style.cssText = `
+        position: absolute;
+        border-radius: 50%;
+        transform: scale(0);
+        animation: ripple 0.6s linear;
+        background-color: rgba(255, 255, 255, 0.3);
+        width: ${size}px;
+        height: ${size}px;
+        left: ${x}px;
+        top: ${y}px;
+        pointer-events: none;
+    `;
+    
+    button.appendChild(ripple);
+    
+    setTimeout(() => {
+        ripple.remove();
+    }, 600);
+}
+
+function initializeHeritageCounters() {
+    const statNumbers = document.querySelectorAll('.heritage-stats .stat-number');
+    
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                const finalNumber = target.getAttribute('data-target');
+                
+                if (finalNumber) {
+                    animateCounterUp(target, parseInt(finalNumber));
+                    counterObserver.unobserve(target);
+                }
+            }
+        });
+    }, { threshold: 0.7 });
+    
+    statNumbers.forEach(stat => {
+        counterObserver.observe(stat);
+    });
+}
+
+function animateCounterUp(element, target) {
+    const duration = 2500;
+    const stepTime = 50;
+    const steps = duration / stepTime;
+    const increment = target / steps;
+    let current = 0;
+    
+    element.classList.add('animate');
+    
+    const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+            
+            // Add celebration effect
+            element.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                element.style.transform = 'scale(1)';
+            }, 200);
+        } else {
+            element.textContent = Math.floor(current);
+        }
+    }, stepTime);
+}
+
+function initializeHeritageParallax() {
+    const heritageSection = document.getElementById('heritage');
+    const showcaseCard = document.querySelector('.showcase-card');
+    
+    if (heritageSection && showcaseCard) {
+        let requestId;
+        
+        function handleMouseMove(e) {
+            if (requestId) {
+                cancelAnimationFrame(requestId);
+            }
+            
+            requestId = requestAnimationFrame(() => {
+                const rect = heritageSection.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                
+                const tiltX = (y - 0.5) * 10;
+                const tiltY = (x - 0.5) * -10;
+                
+                showcaseCard.style.transform = `
+                    perspective(1000px) 
+                    rotateX(${tiltX}deg) 
+                    rotateY(${tiltY}deg) 
+                    translateZ(20px)
+                `;
+            });
+        }
+        
+        function handleMouseLeave() {
+            if (requestId) {
+                cancelAnimationFrame(requestId);
+            }
+            
+            showcaseCard.style.transform = '';
+        }
+        
+        // Add throttled event listeners
+        heritageSection.addEventListener('mousemove', throttle(handleMouseMove, 16));
+        heritageSection.addEventListener('mouseleave', handleMouseLeave);
+    }
+}
+
+// ==========================================
+// ADDITIONAL HERITAGE SECTION UTILITIES
+// ==========================================
+
+// Enhanced product image interaction
+function initializeProductImageEffects() {
+    const productImage = document.querySelector('.product-hero-image');
+    
+    if (productImage) {
+        let isHovered = false;
+        
+        productImage.addEventListener('mouseenter', function() {
+            isHovered = true;
+            this.style.filter = 'brightness(1.1) contrast(1.05)';
+        });
+        
+        productImage.addEventListener('mouseleave', function() {
+            isHovered = false;
+            this.style.filter = '';
+        });
+        
+        // Add subtle animation loop
+        setInterval(() => {
+            if (!isHovered) {
+                productImage.style.transform = 'scale(1.01)';
+                setTimeout(() => {
+                    if (!isHovered) {
+                        productImage.style.transform = '';
+                    }
+                }, 1000);
+            }
+        }, 8000);
+    }
+}
+
+// Initialize additional effects when heritage section loads
+document.addEventListener('DOMContentLoaded', () => {
+    // Delay initialization to ensure DOM is fully loaded
+    setTimeout(() => {
+        initializeProductImageEffects();
+    }, 1000);
+});
 
 // ==========================================
 // SERVICE WORKER REGISTRATION (Progressive Web App)
